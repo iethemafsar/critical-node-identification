@@ -1,5 +1,6 @@
-from loader import load_csv
-from report import show_network
+from loader import load_network
+from report import show_network, show_network_load_summary
+
 
 
 def print_menu():
@@ -25,8 +26,10 @@ def run_menu():
             answer = int(raw_answer)
             if answer == 1:
                 path = input("Paste file path (Dosya yolunu yapıştırın): " ).strip()
-                network = load_csv(path)
-                show_network(network)
+                network = load_network(path) 
+                if network is not None:       
+                    show_network_load_summary(network)
+                    show_network(network)
             elif 2 <= answer <= 5:
                 print("henüz hazır değil")
             elif answer == 0:

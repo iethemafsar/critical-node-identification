@@ -3,14 +3,21 @@ import json
 
 
 def load_network(path):
-    if path.endswith(".csv"):
-        return load_csv(path)
-    elif path.endswith(".json"):
-        return load_json(path)
-    else:
-        print("Unsupported file type, use .csv or .json (Desteklenmeyen dosya türü, .json veya .csv yükleyin)")
+    
+    try:
+        if path.endswith(".csv"):
+            return load_csv(path)
+        elif path.endswith(".json"):
+            return load_json(path)
+        else:
+            print("Unsupported file type, use .csv or .json (Desteklenmeyen dosya türü, .json veya .csv yükleyin)")
+            return None
+    except FileNotFoundError:
+        print(f"File not found (dosya bulunamadı): {path}")
         return None
-
+    except json.JSONDecodeError:
+        print(f"File is corrupted (dosya bozuk): {path}")
+        return None
 
 
 def load_csv(path):
@@ -21,13 +28,7 @@ def load_csv(path):
         for row in reader:
             from_node = row["source"]
             to_node = row["target"]
-
-            if from_node not in network:
-                network[from_node] = set()
-            if to_node not in network:
-                network[to_node] = set()
-
-            network[from_node].add(to_node)
+            add_edge(network, from_node, to_node)       
 
     return network
 
@@ -42,12 +43,16 @@ def load_json(path):
     for edge in data["edges"]:
         from_node = edge[0]
         to_node = edge[1]
-
-        if from_node not in network:
-            network[from_node] = set()
-        if to_node not in network:
-            network[to_node] = set()
-
-        network[from_node].add(to_node)
+        add_edge(network, from_node, to_node)
 
     return network
+
+
+
+def add_edge(network, from_node, to_node):
+    if from_node not in network:
+        network[from_node] = set()
+    if to_node not in network:
+        network[to_node] = set()
+
+    network[from_node].add(to_node)

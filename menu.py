@@ -3,6 +3,7 @@ from report import show_network, show_network_load_summary, show_correlations, s
 from centrality import build_graph, directed_metrics, undirected_metrics
 from nrp import compute_nrp, unreachable_nodes
 from correlation import correlate_all, best_metric
+from drawing import draw_network
 
 
 
@@ -44,6 +45,7 @@ def run_menu():
                 continue
             show_network_load_summary(network)
             show_network(network)
+            draw_network(network)
 
 
         elif answer == 3:
@@ -93,6 +95,7 @@ def run_menu():
             results = correlate_all(metrics, nrp)
             
             show_correlations(results, best_metric(results))
+            draw_network(network, nrp, source)
 
         elif answer == 0:
             print("görüşmek üzere")

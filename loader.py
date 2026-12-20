@@ -52,6 +52,8 @@ def load_json(path):
         data = json.load(file)
 
     for edge in data["edges"]:
+        if len(edge) != 2:
+            raise ValueError(f"Edge must have 2 nodes (kenarın 2 ucu olmalı): {edge}")
         from_node = edge[0]
         to_node = edge[1]
         add_edge(network, from_node, to_node)

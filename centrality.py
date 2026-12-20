@@ -47,14 +47,3 @@ def directed_metrics(graph):
     }
     
     return metrics
-
-
-
-if __name__ == "__main__":
-    from loader import load_network
-
-    network = load_network("data/deneme_agac.csv")
-    graph = build_graph(network)
-    metrics = directed_metrics(graph)
-
-    print(metrics)

@@ -1,5 +1,6 @@
 from loader import load_network
 from report import show_network, show_network_load_summary
+from centrality import build_graph, directed_metrics, undirected_metrics
 
 
 
@@ -7,10 +8,9 @@ def print_menu():
     
     print(""" 
     1: Load Network (ağı yükle)
-    2: Directed / Undirected (yönlü/yönsüz seçimi)
-    3: Select Source (kaynak düğüm seçimi)
-    4: Show Results (sonuçları göster)
-    5: Draw Network (ağı çiz)
+    2: Show Network (ağı göster)
+    3: Centrality Metrics (merkezilik metrikleri)
+    4: Critical Node Analysis (kritik düğüm analizi)
     0: Exit (çıkış)
     """)
 
@@ -35,7 +35,26 @@ def run_menu():
             if network is not None:       
                 show_network_load_summary(network)
                 show_network(network)
-        elif 2 <= answer <= 5:
+
+        elif answer == 3:
+            if network is None:
+                print("Load a network first (önce bir ağ yükleyin)")
+                continue
+
+            direction = input("Directed or undirected (yönlü/yönsüz)? d/u : ").strip()
+            graph = build_graph(network)
+
+            if direction == "d":
+                metrics = directed_metrics(graph)
+            elif direction == "u":
+                metrics = undirected_metrics(graph)
+            else:
+                print("Invalid response (geçersiz cevap)")
+                continue
+
+            print(metrics)
+            
+        elif 2 <= answer <= 4:
             print("henüz hazır değil")
         elif answer == 0:
             print("görüşmek üzere")

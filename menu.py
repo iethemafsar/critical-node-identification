@@ -1,5 +1,5 @@
 from loader import load_network
-from report import show_network, show_network_load_summary
+from report import show_network, show_network_load_summary, show_correlations, show_metrics
 from centrality import build_graph, directed_metrics, undirected_metrics
 from nrp import compute_nrp, unreachable_nodes
 from correlation import correlate_all, best_metric
@@ -35,8 +35,16 @@ def run_menu():
             path = input("Paste file path (Dosya yolunu yapıştırın): " ).strip()
             network = load_network(path) 
             if network is not None:       
-                show_network_load_summary(network)
-                show_network(network)
+                print("The network loaded successfully (ağ başarıyla yüklendi)")
+
+
+        elif answer == 2:
+            if network is None:
+                print("Load a network first (önce bir ağ yükleyin)")
+                continue
+            show_network_load_summary(network)
+            show_network(network)
+
 
         elif answer == 3:
             if network is None:
@@ -54,7 +62,7 @@ def run_menu():
                 print("Invalid response (geçersiz cevap)")
                 continue
 
-            print(metrics)
+            show_metrics(metrics)
 
         elif answer == 4:
             if network is None:
@@ -84,11 +92,8 @@ def run_menu():
             nrp = compute_nrp(network, source)
             results = correlate_all(metrics, nrp)
             
-            print(results) # geçici, tabloya çevireceğiz
-            print("Best predictor (en iyi tahminci):", best_metric(results))
+            show_correlations(results, best_metric(results))
 
-        elif 2 <= answer <= 4:
-            print("henüz hazır değil")
         elif answer == 0:
             print("görüşmek üzere")
             break

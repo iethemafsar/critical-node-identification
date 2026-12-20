@@ -1,6 +1,8 @@
 from loader import load_network
 from report import show_network, show_network_load_summary
 from centrality import build_graph, directed_metrics, undirected_metrics
+from nrp import compute_nrp, unreachable_nodes
+from correlation import correlate_all, best_metric
 
 
 
@@ -53,7 +55,38 @@ def run_menu():
                 continue
 
             print(metrics)
+
+        elif answer == 4:
+            if network is None:
+                print("Load a network first (önce bir ağ yükleyin)")
+                continue
+
+            direction = input("Directed or undirected (yönlü/yönsüz)? d/u : ").strip()
+            if direction != "d" and direction != "u":
+             print("Invalid response (geçersiz cevap)")
+             continue
+
+            source = input("Source node (kaynak düğüm): ").strip()
+            if source not in network:
+                print("The network is not include this source (ağda böyle bir düğüm bulunamadı)")
+                continue
+
+            missing = unreachable_nodes(network, source)
+            if missing: #if len(missing) > 0
+                print("These nodes are not connected to the source and are excluded " "(bu düğümler kaynağa bağlı değil, hesaba katılmadı):", missing)
+
+            graph = build_graph(network)
+            if direction == "d":
+                metrics = directed_metrics(graph)
+            elif direction == "u":
+                metrics = undirected_metrics(graph)
+
+            nrp = compute_nrp(network, source)
+            results = correlate_all(metrics, nrp)
             
+            print(results) # geçici, tabloya çevireceğiz
+            print("Best predictor (en iyi tahminci):", best_metric(results))
+
         elif 2 <= answer <= 4:
             print("henüz hazır değil")
         elif answer == 0:

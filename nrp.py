@@ -17,11 +17,18 @@ def reachable_from(network, source, failed):
 
 
 def compute_nrp(network, source):
-    total = len(network)
+    connected = reachable_from(network, source, None)
+    total = len(connected)
     nrp ={}
 
-    for node in network:
+    for node in connected:
         reached = reachable_from(network, source, node)
         nrp[node] = (total - len(reached)) / total
 
     return nrp
+
+
+
+def unreachable_nodes(network, source): #kopuk düğümleri bulur
+    connected = reachable_from(network, source, None)
+    return set(network) - connected

@@ -61,6 +61,9 @@ def load_json(path):
 
 
 def add_edge(network, from_node, to_node):
+    if not from_node or not to_node :
+        raise ValueError(f"Empty field (Boş değer)")
+    
     if from_node == to_node:
         raise ValueError(f"Node connected to itself (düğüm kendi kendine bağlı): {from_node}")
     
@@ -68,5 +71,6 @@ def add_edge(network, from_node, to_node):
         network[from_node] = set()
     if to_node not in network:
         network[to_node] = set()
+    #düğüm sözlükte yoksa boş komşu kümesiyle eklenir
 
     network[from_node].add(to_node)

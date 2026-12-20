@@ -6,17 +6,28 @@ def load_network(path):
     
     try:
         if path.endswith(".csv"):
-            return load_csv(path)
+            network = load_csv(path)
         elif path.endswith(".json"):
-            return load_json(path)
+            network = load_json(path)
         else:
             print("Unsupported file type, use .csv or .json (Desteklenmeyen dosya türü, .json veya .csv yükleyin)")
             return None
+
+        if len(network) == 0:
+            raise ValueError("No edges in file (dosyada hiç kenar yok)")
+        return network
+        
     except FileNotFoundError:
         print(f"File not found (dosya bulunamadı): {path}")
         return None
     except json.JSONDecodeError:
         print(f"File is corrupted (dosya bozuk): {path}")
+        return None
+    except ValueError as error:
+        print(error)
+        return None
+    except KeyError as error:
+        print(f"Missing column or key (eksik sütun veya anahtar): {error}")
         return None
 
 
@@ -50,6 +61,9 @@ def load_json(path):
 
 
 def add_edge(network, from_node, to_node):
+    if from_node == to_node:
+        raise ValueError(f"Node connected to itself (düğüm kendi kendine bağlı): {from_node}")
+    
     if from_node not in network:
         network[from_node] = set()
     if to_node not in network:

@@ -49,6 +49,6 @@ def show_correlations(results, best):
         print(f"{name:<10}{results[name]:>8.3f}")
 
     print()
-    print(f"Best predictor (en iyi tahminci): {best}")
+    print(f"Best predictor (en iyi tahmin eden metrik): {best}")
 
 

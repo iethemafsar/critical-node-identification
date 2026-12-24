@@ -29,6 +29,6 @@ def compute_nrp(network, source):
 
 
 
-def unreachable_nodes(network, source): #kopuk düğümleri bulur
+def unreachable_nodes(network, source): #kopuk düğümleri bulur, başta uyarı için
     connected = reachable_from(network, source, None)
     return set(network) - connected

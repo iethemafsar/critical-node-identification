@@ -1,6 +1,6 @@
 from loader import load_network
 from report import show_network, show_network_load_summary, show_correlations, show_metrics
-from centrality import build_graph, directed_metrics, undirected_metrics
+from centrality import DirectedAnalysis, UndirectedAnalysis
 from nrp import compute_nrp, unreachable_nodes
 from correlation import correlate_all, best_metric
 from drawing import draw_network
@@ -54,12 +54,11 @@ def run_menu():
                 continue
 
             direction = input("Directed or undirected (yönlü/yönsüz)? d/u : ").strip()
-            graph = build_graph(network)
 
             if direction == "d":
-                metrics = directed_metrics(graph)
+                metrics = DirectedAnalysis(network).compute()
             elif direction == "u":
-                metrics = undirected_metrics(graph)
+                metrics = UndirectedAnalysis(network).compute()
             else:
                 print("Invalid response (geçersiz cevap)")
                 continue
@@ -85,11 +84,10 @@ def run_menu():
             if missing: #if len(missing) > 0
                 print("These nodes are not connected to the source and are excluded " "(bu düğümler kaynağa bağlı değil, hesaba katılmadı):", missing)
 
-            graph = build_graph(network)
             if direction == "d":
-                metrics = directed_metrics(graph)
+                metrics = DirectedAnalysis(network).compute()
             elif direction == "u":
-                metrics = undirected_metrics(graph)
+                metrics = UndirectedAnalysis(network).compute()
 
             nrp = compute_nrp(network, source)
             results = correlate_all(metrics, nrp)
@@ -102,5 +100,3 @@ def run_menu():
             break
         else:
             print("geçersiz giriş")
-                
-        

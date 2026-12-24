@@ -34,7 +34,7 @@ def load_network(path):
 def load_csv(path):
     network = dict()
 
-    with open(path, encoding="utf-8") as file:
+    with open(path, encoding="utf-8") as file: #dosya açık
         reader = csv.DictReader(file) 
         for row in reader:
             from_node = row["source"]
@@ -48,7 +48,7 @@ def load_csv(path):
 def load_json(path):
     network = dict()
 
-    with open(path, encoding="utf-8") as file:
+    with open(path, encoding="utf-8") as file: #tek seferde çekti
         data = json.load(file)
 
     for edge in data["edges"]:
@@ -62,14 +62,14 @@ def load_json(path):
 
 
 
-def add_edge(network, from_node, to_node):
+def add_edge(network, from_node, to_node): #okunan kenarları sözlüğe ekler
     if not from_node or not to_node :
         raise ValueError(f"Empty field (Boş değer)")
     
     if from_node == to_node:
         raise ValueError(f"Node connected to itself (düğüm kendi kendine bağlı): {from_node}")
     
-    if from_node not in network:
+    if from_node not in network: #uç düğümler de gözden kaçmaz burası sayesinde
         network[from_node] = set()
     if to_node not in network:
         network[to_node] = set()

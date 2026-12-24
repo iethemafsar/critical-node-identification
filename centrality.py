@@ -47,3 +47,21 @@ def directed_metrics(graph):
     }
     
     return metrics
+
+
+class CentralityAnalysis:
+    def __init__(self, network):
+        self.graph = build_graph(network)
+
+    def compute(self):
+        raise NotImplementedError("Subclasses must define compute (Alt sınıf tanımlamak zorunda)")
+
+
+class DirectedAnalysis(CentralityAnalysis):
+    def compute(self):
+        return directed_metrics(self.graph)
+
+
+class UndirectedAnalysis(CentralityAnalysis):
+    def compute(self):
+        return undirected_metrics(self.graph)
